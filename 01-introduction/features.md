@@ -563,6 +563,8 @@ These features are planned for future releases:
 | **Cases** | CRUD, status workflow, linking persons/evidence | `/cases` (GET, POST, PATCH, DELETE) |
 | **Evidence** | QR codes, chain of custody, S3 files | `/evidence` (GET, POST, PATCH, DELETE) |
 | **Vehicles** | Vehicle registry | `/vehicles` (GET, POST, PATCH, DELETE) |
+| **Stolen Property** | Stolen item registry with identifier search (IMEI, serial, etc.) | `/stolen-property` (GET, POST, PATCH, DELETE) |
+| **Property Types** | Admin-configurable property categories | `/property-types` (GET, POST, PATCH, DELETE) |
 | **Alerts** | Amber alerts, wanted persons | `/amber-alerts`, `/wanted-persons` (GET, POST, PATCH, DELETE) |
 | **Background Checks** | Officer/citizen checks, field tool support | `/background-checks` (GET, POST) |
 | **Audit** | Audit log queries, export | `/audit` (GET) |

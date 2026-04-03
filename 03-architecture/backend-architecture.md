@@ -354,6 +354,20 @@ const decryptedAddress = decrypt(person.addressEncrypted);
 - Stolen vehicle reporting and recovery tracking
 - Station association for recovered vehicles
 
+### 10a. Stolen property module
+
+**Purpose:** General stolen property registry for items beyond vehicles
+
+**Key features:**
+- Tracks any item type (phones, laptops, generators, solar panels, etc.)
+- Flexible identifiers per item: IMEI, serial number, MAC address, chassis number, etc.
+- Admin-configurable property types (each type defines which identifiers are relevant)
+- Case-insensitive identifier search with partial matching
+- Status workflow: reported -> stolen -> recovered
+- Auto-generated reference numbers (SP-YYYYMMDD-XXXX)
+- Station notification when a stolen item is searched via USSD, WhatsApp, or API
+- Transactional creation (property + identifiers in one atomic operation)
+
 ### 11. USSD Module
 
 **Purpose:** USSD gateway for feature phone access

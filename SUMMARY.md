@@ -41,6 +41,8 @@
 * [Cases](04-api-reference/cases.md)
 * [Evidence](04-api-reference/evidence.md)
 * [Vehicles](04-api-reference/vehicles.md)
+* [Stolen Property](04-api-reference/stolen-property.md)
+* [Property Types](04-api-reference/property-types.md)
 * [Alerts](04-api-reference/alerts.md)
 * [Background Checks](04-api-reference/background-checks.md)
 * [Audit Logs](04-api-reference/audit.md)

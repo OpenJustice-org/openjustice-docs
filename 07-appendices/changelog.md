@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Stolen property registry -- report stolen phones, laptops, generators, and other items with unique identifiers (IMEI, serial number, MAC address, etc.). Includes search-by-identifier, status tracking (reported/stolen/recovered), and station notifications when stolen items are looked up.
+- Property types system -- admin-configurable categories that define which identifiers apply to each item type. Ships with 10 defaults (phone, laptop, tablet, TV, generator, solar panel, bicycle, motorcycle, camera, other).
+- USSD option 5: "Stolen Property Check" for field officers on feature phones
+- WhatsApp menu item: "Stolen Property" with formatted results and station alerts
+- Dashboard pages for stolen property (list, report, detail, edit) and a property types admin page under Settings
+- 6 new permissions (`stolen-property` CRUD + `property-types` read), assigned to Admin, Commander, and Officer roles
 - Unit tests for server: auth, audit, encryption, hashing, permissions guard, cases, persons, evidence (122 tests across 9 suites)
 - Unit tests for client: auth context, offline storage, sync service (23 tests across 3 suites)
 - Vitest testing framework for client with React Testing Library and jsdom

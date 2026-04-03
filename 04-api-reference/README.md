@@ -203,6 +203,8 @@ When rate limit is exceeded, the API returns `429 Too Many Requests`.
 - [Cases](./cases.md) - Case tracking and workflows
 - [Evidence](./evidence.md) - Evidence tracking with chain of custody
 - [Vehicles](./vehicles.md) - Vehicle registry and stolen vehicle tracking
+- [Stolen Property](./stolen-property.md) - Stolen item registry with identifier search
+- [Property Types](./property-types.md) - Admin-configurable property categories
 
 ### Alerts & Public Safety
 

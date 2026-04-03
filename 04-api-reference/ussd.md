@@ -166,7 +166,15 @@ Export logs as CSV.
 │   ├── Enter Case Number
 │   └── Enter Quick PIN
 │       └── Case status
-└── 4. Help
+├── 4. Vehicle Check
+│   ├── Enter license plate
+│   └── Enter Quick PIN
+│       └── Vehicle status (STOLEN alert if flagged)
+├── 5. Stolen Property Check
+│   ├── Enter IMEI, serial number, or identifier
+│   └── Enter Quick PIN
+│       └── Stolen property matches (alerts reporting station)
+└── 6. Help
     └── Instructions
 ```
 
@@ -174,10 +182,11 @@ Export logs as CSV.
 
 ## Supported Operations
 
-- Background check by NIN
-- Person lookup by NIN
-- Case status by case number
 - Wanted person check
+- Missing person check
+- Background check by NIN
+- Vehicle check by license plate
+- Stolen property check by identifier (IMEI, serial number, etc.)
 
 ---
 

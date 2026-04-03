@@ -1,12 +1,12 @@
 # Database Schema Reference
 
-Complete Prisma schema reference for the OpenJustice database. The schema includes 30 models organized into logical groups.
+Complete Prisma schema reference for the OpenJustice database. The schema includes 33 models organized into logical groups.
 
 ## Overview
 
 - **Database:** PostgreSQL 15+
 - **ORM:** Prisma 7
-- **Total Models:** 30
+- **Total Models:** 33
 - **Relationships:** Many-to-many, one-to-many, one-to-one
 - **Indexes:** Optimized for common queries
 
@@ -33,6 +33,11 @@ Core Entities (9 models)
 Alerts & Wanted (2 models)
   ├─ AmberAlert
   └─ WantedPerson
+
+Stolen Property (3 models)
+  ├─ PropertyType
+  ├─ StolenProperty
+  └─ PropertyIdentifier
 
 Background Checks (1 model)
   └─ BackgroundCheck
@@ -590,6 +595,92 @@ model Vehicle {
   @@index([ownerNIN])
   @@index([stationId])
   @@map("vehicles")
+}
+```
+
+---
+
+## Stolen property
+
+### PropertyType
+
+Admin-configurable categories (phone, laptop, generator, etc.). Each type lists which identifiers apply to it.
+
+```prisma
+model PropertyType {
+  id              String   @id @default(uuid())
+  name            String   @unique
+  slug            String   @unique
+  description     String?
+  identifierTypes String[]
+  icon            String?
+  active          Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  stolenProperties StolenProperty[]
+
+  @@map("property_types")
+}
+```
+
+### StolenProperty
+
+A reported stolen item -- the owner, the item details, theft circumstances, and recovery info.
+
+```prisma
+model StolenProperty {
+  id               String    @id @default(uuid())
+  referenceNumber  String    @unique
+  propertyTypeId   String
+  propertyType     PropertyType @relation(...)
+  brand            String?
+  model            String?
+  color            String?
+  description      String?   @db.Text
+  ownerName        String
+  ownerNIN         String?
+  ownerPhone       String?
+  ownerAddress     String?
+  status           String    @default("reported")
+  stolenDate       DateTime?
+  stolenLocation   String?
+  circumstances    String?   @db.Text
+  recoveredDate    DateTime?
+  recoveredLocation String?
+  recoveryNotes    String?   @db.Text
+  stationId        String
+  station          Station   @relation(...)
+  reportedById     String
+  reportedBy       Officer   @relation(...)
+  identifiers      PropertyIdentifier[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@map("stolen_properties")
+}
+```
+
+Indexed on: `referenceNumber`, `status`, `stationId`, `propertyTypeId`, `ownerNIN`, `stolenDate`, and the composite `[stationId, status]`.
+
+### PropertyIdentifier
+
+Flexible identifier storage. One stolen property record can have multiple identifiers (e.g., both an IMEI and a serial number). The `valueLower` field is indexed for fast case-insensitive lookups.
+
+```prisma
+model PropertyIdentifier {
+  id               String   @id @default(uuid())
+  stolenPropertyId String
+  stolenProperty   StolenProperty @relation(..., onDelete: Cascade)
+  type             String
+  value            String
+  valueLower       String
+  createdAt        DateTime @default(now())
+
+  @@index([valueLower])
+  @@unique([stolenPropertyId, type, value])
+  @@map("property_identifiers")
 }
 ```
 
