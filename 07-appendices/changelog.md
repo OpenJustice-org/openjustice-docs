@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+- Unit tests for server: auth, audit, encryption, hashing, permissions guard, cases, persons, evidence (122 tests across 9 suites)
+- Unit tests for client: auth context, offline storage, sync service (23 tests across 3 suites)
+- Vitest testing framework for client with React Testing Library and jsdom
+- Test scripts in both client (`npm test`) and server (`npm test`) CI pipelines
+- Secrets management best practices section in production deployment guide
+- Architecture diagram in docs/assets/architecture/
+- Root CHANGELOG.md with symlink to .github repo
+
+### Fixed
+- Offline storage `cacheEntity` / `getCachedEntity` store name mapping -- singular entity types ('case', 'person', 'alert') were not resolving to plural store names ('cases', 'persons', 'alerts'). Added `TYPE_TO_STORE` lookup map.
+- Removed debug `console.log(user)` in sidebar component
+
+### Changed
+- Replaced template README in client (create-next-app boilerplate) with project-specific documentation
+- Replaced template README in server (NestJS boilerplate) with project-specific documentation
+- Consolidated all DPG governance docs into .github repo; root and sub-repo copies replaced with symlinks
+- Updated DO_NO_HARM.md to document IndexedDB offline cache encryption limitation
+- Updated testing.md to reflect actual test infrastructure instead of aspirational examples
+- Updated project-structure.md to use correct directory names (server/, client/) and include test config files
+- Updated CI pipelines to run tests (server with coverage, client before build)
+- Rewrote .github org profile README -- removed redundant sections, humanized prose
+
+---
+
 ## [1.0.0] - 2026-02-10
 
 ### Added - Initial Release

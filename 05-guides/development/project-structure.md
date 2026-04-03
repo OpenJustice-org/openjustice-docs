@@ -6,18 +6,18 @@ Overview of the OpenJustice codebase organization.
 
 ```
 openjustice/
-├── openjustice-server/          # NestJS 11 backend API (187+ files)
-├── openjustice-client/          # Next.js 16 frontend (69 reusable components)
+├── server/          # NestJS 11 backend API (187+ files)
+├── client/          # Next.js 16 frontend (69 reusable components)
 ├── docs/                 # GitBook documentation
 └── README.md             # Project overview
 ```
 
-## Backend Structure (`openjustice-server/`)
+## Backend Structure (`server/`)
 
 ### Root Directory
 
 ```
-openjustice-server/
+server/
 ├── src/                  # Application source code
 ├── test/                 # E2E tests
 ├── prisma/               # Database schema & migrations
@@ -89,7 +89,7 @@ modules/example/
 │   ├── create-example.dto.ts   # Input validation for creation
 │   ├── update-example.dto.ts   # Input validation for updates
 │   └── example-response.dto.ts # Output format
-└── example.service.spec.ts     # Unit tests (optional)
+└── example.service.spec.ts     # Unit tests (colocated with source)
 ```
 
 **Example - Cases Module:**
@@ -346,12 +346,12 @@ test/
 
 Unit tests are colocated with source files (`*.spec.ts`).
 
-## Frontend Structure (`openjustice-client/`)
+## Frontend Structure (`client/`)
 
 ### Root Directory
 
 ```
-openjustice-client/
+client/
 ├── app/                  # Next.js 16 App Router
 ├── components/           # React components (69 reusable components)
 ├── lib/                  # Utilities & API client
@@ -363,6 +363,8 @@ openjustice-client/
 ├── package.json          # Dependencies & scripts
 ├── next.config.ts        # Next.js configuration
 ├── tsconfig.json         # TypeScript configuration
+├── vitest.config.ts      # Vitest test configuration
+├── vitest.setup.ts       # Test setup (testing-library)
 └── .env.local            # Environment variables (not in git)
 ```
 
