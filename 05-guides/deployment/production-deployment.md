@@ -160,6 +160,21 @@ chmod 600 .env
 chown openjustice:openjustice .env
 ```
 
+### Secrets Management Best Practices
+
+For production deployments, consider migrating secrets out of `.env` files into a dedicated secrets manager:
+
+- **HashiCorp Vault** -- recommended for self-hosted deployments. Store `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ENCRYPTION_KEY`, database credentials, and S3 keys in Vault and inject them at runtime.
+- **AWS Secrets Manager / Azure Key Vault / GCP Secret Manager** -- if deploying on a cloud provider, use the native secrets manager to rotate credentials automatically.
+- **Environment injection** -- use systemd `EnvironmentFile` or Docker secrets instead of `.env` files on disk.
+
+At minimum, ensure:
+1. `.env` files are never committed to version control (already enforced via `.gitignore`)
+2. File permissions are restricted to the application user (`chmod 600`)
+3. `ENCRYPTION_KEY` is backed up securely -- losing this key means all encrypted PII becomes unrecoverable
+4. `JWT_SECRET` and `JWT_REFRESH_SECRET` are rotated periodically (e.g., quarterly)
+5. S3 credentials use IAM roles with least-privilege policies where possible
+
 ### 2.4 Database Migration
 
 ```bash
